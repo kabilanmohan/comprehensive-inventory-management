@@ -1,0 +1,17 @@
+<div class="grn-list-container">
+  <div class="list-header">
+    <h2>Goods Received Notes</h2>
+    <button mat-raised-button color="primary" (click)="createGrn()"
+            *hasRole="'WORKSHOP_EXEC,SUPER_ADMIN'">
+      <mat-icon>add</mat-icon> New GRN
+    </button>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [filterConfig]="filterConfig"
+    [apiUrl]="apiUrl"
+    [defaultSort]="{ field: 'createdAt', direction: 'DESC' }"
+    (rowClick)="onRowClick($event)">
+  </app-data-table>
+</div>

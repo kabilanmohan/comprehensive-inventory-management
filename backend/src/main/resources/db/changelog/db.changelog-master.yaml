@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: dms-admin
+      comment: "Create initial schema for DMS"
+      sqlFile:
+        path: v1.0/schema.sql
+        relativeToChangelogFile: true
+      rollback:
+        sql: >
+          DROP TABLE IF EXISTS refresh_tokens;
+          DROP TABLE IF EXISTS audit_logs;
+          DROP TABLE IF EXISTS codes;
+          DROP TABLE IF EXISTS permissions;
+          DROP TABLE IF EXISTS role_menus;
+          DROP TABLE IF EXISTS menus;
+          DROP TABLE IF EXISTS users;
+          DROP TABLE IF EXISTS branches;
+          DROP TABLE IF EXISTS roles;
+
+  - changeSet:
+      id: 2
+      author: dms-admin
+      comment: "Seed initial data for DMS"
+      sqlFile:
+        path: v1.0/data.sql
+        relativeToChangelogFile: true
+      rollback:
+        sql: >
+          DELETE FROM refresh_tokens;
+          DELETE FROM audit_logs;
+          DELETE FROM codes;
+          DELETE FROM permissions;
+          DELETE FROM role_menus;
+          DELETE FROM menus;
+          DELETE FROM users;
+          DELETE FROM branches;
+          DELETE FROM roles;
+
+  - changeSet:
+      id: 3
+      author: dms-admin
+      comment: "Create inventory management tables v2.0"
+      sqlFile:
+        path: v2.0/schema.sql
+        relativeToChangelogFile: true
+      rollback:
+        sql: >
+          DROP TABLE IF EXISTS vehicle_accessories;
+          DROP TABLE IF EXISTS stock_transfers;
+          DROP TABLE IF EXISTS pdi_checklist_items;
+          DROP TABLE IF EXISTS pdi_checklists;
+          DROP TABLE IF EXISTS grn_records;
+          DROP TABLE IF EXISTS vehicles;
+
+  - changeSet:
+      id: 4
+      author: dms-admin
+      comment: "Create notifications + sales tables v3.0"
+      sqlFile:
+        path: v3.0/schema.sql
+        relativeToChangelogFile: true
+      rollback:
+        sql: >
+          DROP TABLE IF EXISTS bookings;
+          DROP TABLE IF EXISTS quotations;
+          DROP TABLE IF EXISTS leads;
+          DROP TABLE IF EXISTS customers;
+          DROP TABLE IF EXISTS notifications;
